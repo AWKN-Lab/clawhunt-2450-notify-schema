@@ -1,0 +1,42 @@
+schema sha256 before: 3542e20ee00b5d6f0059614f59e86b1afb236fdb38a0024e5ca5e0bbccd9a96c
+=== PHASE A: 原样全量 pytest ===
+..................................                                       [100%]
+34 passed in 1.04s
+PHASE A exit=0
+=== PHASE B1: 变异（yaml max_len 20 改 25）后重生成 ===
+SCHEMA: /home/hatch/workspace/goals/20/hidden_files/bid-optimize-20261127/2450-build/.tmp-pip/2450-mutation-b1-rm_dgrck/repo/schemas/ops/notice_copy.v1.json (5 templates, 5 notice types)
+B1 regenerated meeting_topic maxLength=25 (expect 25)
+PASS valid/event_invite.json
+PASS valid/invoice_notice.json
+PASS valid/meeting_reminder.json
+PASS valid/renewal_notice.json
+PASS valid/visitor_notice.json
+FAIL invalid/event_invite.json（预期失败）：[maxLength] '一起共赴新程' is too long
+FAIL invalid/invoice_notice.json（预期失败）：[pattern] 'INV-2026-03001' does not match '^[A-Za-z0-9]+$'
+PASS invalid/meeting_reminder.json（本应失败）
+FAIL invalid/renewal_notice.json（预期失败）：[maxLength] '续约提醒：年度会员续约服务即将到期请及时办理续约手续请尽快办理' is too long
+FAIL invalid/visitor_notice.json（预期失败）：[additionalProperties] Additional properties are not allowed ('event_time' was unexpected)
+SAMPLES: 5 passed, 4 failed (valid 5, invalid 5)
+  ! invalid/meeting_reminder.json 本应失败却通过
+B1 OK：maxLength 随 yaml 改变，21 字样例随之通过（约束真从 yaml 来）
+=== PHASE B2: 变异（篡改已提交 Schema）后跑 CI 检查 ===
+CI CHECK: FAIL（/home/hatch/workspace/goals/20/hidden_files/bid-optimize-20261127/2450-build/.tmp-pip/2450-mutation-b2-b4r3flbj/repo/config/ops/notice_templates.yaml 与 /home/hatch/workspace/goals/20/hidden_files/bid-optimize-20261127/2450-build/.tmp-pip/2450-mutation-b2-b4r3flbj/repo/schemas/ops/notice_copy.v1.json 不一致）
+--- regenerated (from yaml)
++++ committed (/home/hatch/workspace/goals/20/hidden_files/bid-optimize-20261127/2450-build/.tmp-pip/2450-mutation-b2-b4r3flbj/repo/schemas/ops/notice_copy.v1.json)
+@@ -62,7 +62,7 @@
+                 "properties": {
+                   "meeting_topic": {
+                     "type": "string",
+-                    "maxLength": 20
++                    "maxLength": 99
+                   },
+                   "meeting_room": {
+                     "type": "string",
+B2 check_consistency exit=1
+B2 OK：CI 检查抓住漂移并退出非 0
+=== PHASE C: 原样全量 pytest + Schema 哈希核对 ===
+..................................                                       [100%]
+34 passed in 2.06s
+PHASE C exit=0
+schema sha256 after:  3542e20ee00b5d6f0059614f59e86b1afb236fdb38a0024e5ca5e0bbccd9a96c
+MUTATION CHECK: PASS

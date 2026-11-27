@@ -1,0 +1,115 @@
+# 订阅消息模板配置（config/ops/notice_templates.yaml）
+#
+# 本文件是唯一真相源：tools/build_notice_schema.py 读取它生成
+# schemas/ops/notice_copy.v1.json；CI 用 scripts/check_consistency.py
+# 比对两者是否一致，不一致则失败。
+#
+# 字段口径（kind）：
+#   thing            文案类字段，max_len 个字（默认 20）
+#   phrase           短语类字段，max_len 个汉字（默认 5）
+#   character_string 字母数字串，max_len 位（默认 32），只允许 [A-Za-z0-9]
+#   time             ISO 8601 日期时间（由系统填，不由模型撰写）
+#
+# writable=false 的是事实字段（如活动时间）：只由系统填入，
+# 不进生成的 Schema；样例的 fields 里一旦出现事实字段，校验即失败。
+# 样例与标准答案全部虚构，不出现真实个人信息或企业信息。
+
+version: 1
+
+notice_types:
+  - meeting_reminder
+  - event_invite
+  - invoice_notice
+  - visitor_notice
+  - renewal_notice
+
+templates:
+  - template_key: meeting_reminder
+    notice_type: meeting_reminder
+    fields:
+      - name: meeting_topic
+        kind: thing
+        max_len: 20
+        required: true
+        writable: true
+      - name: meeting_room
+        kind: character_string
+        max_len: 32
+        required: false
+        writable: true
+      - name: event_time
+        kind: time
+        required: true
+        writable: false
+
+  - template_key: event_invite
+    notice_type: event_invite
+    fields:
+      - name: event_name
+        kind: thing
+        max_len: 20
+        required: true
+        writable: true
+      - name: event_slogan
+        kind: phrase
+        max_len: 5
+        required: false
+        writable: true
+      - name: event_time
+        kind: time
+        required: true
+        writable: false
+
+  - template_key: invoice_notice
+    notice_type: invoice_notice
+    fields:
+      - name: invoice_title
+        kind: thing
+        max_len: 20
+        required: true
+        writable: true
+      - name: invoice_no
+        kind: character_string
+        max_len: 32
+        required: true
+        writable: true
+      - name: issue_date
+        kind: time
+        required: true
+        writable: false
+
+  - template_key: visitor_notice
+    notice_type: visitor_notice
+    fields:
+      - name: visitor_name
+        kind: phrase
+        max_len: 5
+        required: true
+        writable: true
+      - name: visit_purpose
+        kind: thing
+        max_len: 20
+        required: false
+        writable: true
+      - name: event_time
+        kind: time
+        required: true
+        writable: false
+
+  - template_key: renewal_notice
+    notice_type: renewal_notice
+    fields:
+      - name: plan_name
+        kind: thing
+        max_len: 20
+        required: true
+        writable: true
+      - name: renewal_tip
+        kind: phrase
+        max_len: 5
+        required: false
+        writable: true
+      - name: event_time
+        kind: time
+        required: true
+        writable: false

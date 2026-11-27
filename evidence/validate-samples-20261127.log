@@ -1,0 +1,12 @@
+PASS valid/event_invite.json
+PASS valid/invoice_notice.json
+PASS valid/meeting_reminder.json
+PASS valid/renewal_notice.json
+PASS valid/visitor_notice.json
+FAIL invalid/event_invite.json（预期失败）：[maxLength] '一起共赴新程' is too long
+FAIL invalid/invoice_notice.json（预期失败）：[pattern] 'INV-2026-03001' does not match '^[A-Za-z0-9]+$'
+FAIL invalid/meeting_reminder.json（预期失败）：[maxLength] '本月会员企业资源对接交流分享会春季专场活动' is too long
+FAIL invalid/renewal_notice.json（预期失败）：[maxLength] '续约提醒：年度会员续约服务即将到期请及时办理续约手续请尽快办理' is too long
+FAIL invalid/visitor_notice.json（预期失败）：[additionalProperties] Additional properties are not allowed ('event_time' was unexpected)
+SAMPLES: 5 passed, 5 failed (valid 5, invalid 5)
+SAMPLE CHECK: PASS

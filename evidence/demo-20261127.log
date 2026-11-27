@@ -1,0 +1,4 @@
+DEMO: regenerated schema matches committed file (5 templates)
+DEMO: valid/meeting_reminder.json -> PASS
+DEMO: invalid/visitor_notice.json -> FAIL as expected ([additionalProperties] Additional properties are not allowed ('event_time' was unexpected))
+DEMO: PASS

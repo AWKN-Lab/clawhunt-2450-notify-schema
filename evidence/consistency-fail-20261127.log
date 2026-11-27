@@ -1,0 +1,12 @@
+CI CHECK: FAIL（/home/hatch/workspace/goals/20/hidden_files/bid-optimize-20261127/2450-build/config/ops/notice_templates.yaml 与 /home/hatch/2450-ci-fail-tmp/notice_copy.v1.json 不一致）
+--- regenerated (from yaml)
++++ committed (/home/hatch/2450-ci-fail-tmp/notice_copy.v1.json)
+@@ -62,7 +62,7 @@
+                 "properties": {
+                   "meeting_topic": {
+                     "type": "string",
+-                    "maxLength": 20
++                    "maxLength": 99
+                   },
+                   "meeting_room": {
+                     "type": "string",

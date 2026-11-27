@@ -1,0 +1,1 @@
+{"in_app":{"action_text":"查看发票","body":"三月会费发票已开具，发票抬头与编号请以附件为准，如需调整请联系财务复核。","title":"发票通知：三月会费发票"},"notice_type":"invoice_notice","subscribe_message":{"fields":{"invoice_no":"INV-2026-03001","invoice_title":"三月会费发票"},"template_key":"invoice_notice"}}

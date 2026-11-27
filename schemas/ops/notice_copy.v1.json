@@ -1,0 +1,378 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/ops/notice_copy.v1.json",
+  "title": "notice_copy.v1",
+  "description": "会员空间平台通知文案输出 Schema：由 config/ops/notice_templates.yaml 生成；只允许模型撰写提示类字段，事实字段由系统填入；校验通过的内容只进复核队列，不得直接对外发送；AI 不计算金额。",
+  "type": "object",
+  "required": [
+    "notice_type",
+    "subscribe_message",
+    "in_app"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "notice_type": {
+      "type": "string",
+      "enum": [
+        "meeting_reminder",
+        "event_invite",
+        "invoice_notice",
+        "visitor_notice",
+        "renewal_notice"
+      ]
+    },
+    "subscribe_message": {
+      "type": "object",
+      "required": [
+        "template_key",
+        "fields"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "template_key": {
+          "type": "string",
+          "enum": [
+            "meeting_reminder",
+            "event_invite",
+            "invoice_notice",
+            "visitor_notice",
+            "renewal_notice"
+          ]
+        },
+        "fields": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "template_key": {
+                "const": "meeting_reminder"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          },
+          "then": {
+            "properties": {
+              "fields": {
+                "type": "object",
+                "properties": {
+                  "meeting_topic": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "meeting_room": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9]+$"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "meeting_topic"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template_key": {
+                "const": "event_invite"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          },
+          "then": {
+            "properties": {
+              "fields": {
+                "type": "object",
+                "properties": {
+                  "event_name": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "event_slogan": {
+                    "type": "string",
+                    "maxLength": 5
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "event_name"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template_key": {
+                "const": "invoice_notice"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          },
+          "then": {
+            "properties": {
+              "fields": {
+                "type": "object",
+                "properties": {
+                  "invoice_title": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "invoice_no": {
+                    "type": "string",
+                    "maxLength": 32,
+                    "pattern": "^[A-Za-z0-9]+$"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "invoice_title",
+                  "invoice_no"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template_key": {
+                "const": "visitor_notice"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          },
+          "then": {
+            "properties": {
+              "fields": {
+                "type": "object",
+                "properties": {
+                  "visitor_name": {
+                    "type": "string",
+                    "maxLength": 5
+                  },
+                  "visit_purpose": {
+                    "type": "string",
+                    "maxLength": 20
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "visitor_name"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template_key": {
+                "const": "renewal_notice"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          },
+          "then": {
+            "properties": {
+              "fields": {
+                "type": "object",
+                "properties": {
+                  "plan_name": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "renewal_tip": {
+                    "type": "string",
+                    "maxLength": 5
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "plan_name"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "in_app": {
+      "type": "object",
+      "required": [
+        "title",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "action_text": {
+          "type": "string",
+          "maxLength": 6
+        }
+      }
+    },
+    "lint_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "meeting_reminder"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          }
+        },
+        "required": [
+          "subscribe_message"
+        ]
+      },
+      "then": {
+        "properties": {
+          "notice_type": {
+            "const": "meeting_reminder"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "event_invite"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          }
+        },
+        "required": [
+          "subscribe_message"
+        ]
+      },
+      "then": {
+        "properties": {
+          "notice_type": {
+            "const": "event_invite"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "invoice_notice"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          }
+        },
+        "required": [
+          "subscribe_message"
+        ]
+      },
+      "then": {
+        "properties": {
+          "notice_type": {
+            "const": "invoice_notice"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "visitor_notice"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          }
+        },
+        "required": [
+          "subscribe_message"
+        ]
+      },
+      "then": {
+        "properties": {
+          "notice_type": {
+            "const": "visitor_notice"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "subscribe_message": {
+            "properties": {
+              "template_key": {
+                "const": "renewal_notice"
+              }
+            },
+            "required": [
+              "template_key"
+            ]
+          }
+        },
+        "required": [
+          "subscribe_message"
+        ]
+      },
+      "then": {
+        "properties": {
+          "notice_type": {
+            "const": "renewal_notice"
+          }
+        }
+      }
+    }
+  ]
+}

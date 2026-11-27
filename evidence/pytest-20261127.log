@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/goals/20/hidden_files/bid-optimize-20261127/2450-build/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/hatch/workspace/goals/20/hidden_files/bid-optimize-20261127/2450-build
+collecting ... collected 34 items
+
+tests/test_ac1_regen_maxlength.py::test_yaml_max_len_change_propagates PASSED [  2%]
+tests/test_ac1_regen_maxlength.py::test_yaml_max_len_change_propagates_phrase PASSED [  5%]
+tests/test_ac1_regen_maxlength.py::test_all_writable_fields_maxlength_matches_yaml PASSED [  8%]
+tests/test_ac1_regen_maxlength.py::test_time_field_uses_iso_pattern PASSED [ 11%]
+tests/test_ac2_ci_consistency.py::test_consistency_passes_on_committed_schema PASSED [ 14%]
+tests/test_ac2_ci_consistency.py::test_consistency_fails_on_drift PASSED [ 17%]
+tests/test_ac2_ci_consistency.py::test_consistency_fail_output_names_the_diff PASSED [ 20%]
+tests/test_ac2_ci_consistency.py::test_consistency_fails_when_schema_missing PASSED [ 23%]
+tests/test_ac3_factual_field.py::test_factual_field_sample_fails PASSED  [ 26%]
+tests/test_ac3_factual_field.py::test_factual_fields_absent_from_generated_schema PASSED [ 29%]
+tests/test_ac3_factual_field.py::test_all_yaml_factual_fields_are_time_kind PASSED [ 32%]
+tests/test_ac3_factual_field.py::test_writable_fields_all_present_in_schema PASSED [ 35%]
+tests/test_ac4_samples.py::test_sample_count_is_10 PASSED                [ 38%]
+tests/test_ac4_samples.py::test_valid_samples_all_pass PASSED            [ 41%]
+tests/test_ac4_samples.py::test_invalid_samples_all_fail PASSED          [ 44%]
+tests/test_ac4_samples.py::test_each_invalid_fails_for_documented_reason[event_invite-maxLength] PASSED [ 47%]
+tests/test_ac4_samples.py::test_each_invalid_fails_for_documented_reason[invoice_notice-pattern] PASSED [ 50%]
+tests/test_ac4_samples.py::test_each_invalid_fails_for_documented_reason[meeting_reminder-maxLength] PASSED [ 52%]
+tests/test_ac4_samples.py::test_each_invalid_fails_for_documented_reason[renewal_notice-maxLength] PASSED [ 55%]
+tests/test_ac4_samples.py::test_each_invalid_fails_for_documented_reason[visitor_notice-additionalProperties] PASSED [ 58%]
+tests/test_kind_mapping.py::test_thing_default_20 PASSED                 [ 61%]
+tests/test_kind_mapping.py::test_phrase_default_5 PASSED                 [ 64%]
+tests/test_kind_mapping.py::test_character_string_default_32_and_alphanumeric_only PASSED [ 67%]
+tests/test_kind_mapping.py::test_time_iso8601_pattern PASSED             [ 70%]
+tests/test_kind_mapping.py::test_unknown_kind_raises PASSED              [ 73%]
+tests/test_kind_mapping.py::test_maxlength_counts_unicode_code_points PASSED [ 76%]
+tests/test_schema_structure.py::test_notice_type_enum_has_five PASSED    [ 79%]
+tests/test_schema_structure.py::test_template_key_enum_matches_notice_types PASSED [ 82%]
+tests/test_schema_structure.py::test_if_then_bindings_cover_all_templates PASSED [ 85%]
+tests/test_schema_structure.py::test_notice_type_bound_to_template_key PASSED [ 88%]
+tests/test_schema_structure.py::test_additional_properties_false_everywhere PASSED [ 91%]
+tests/test_schema_structure.py::test_lint_issues_optional PASSED         [ 94%]
+tests/test_schema_structure.py::test_in_app_limits PASSED                [ 97%]
+tests/test_schema_structure.py::test_top_level_required PASSED           [100%]
+
+============================== 34 passed in 1.59s ==============================
